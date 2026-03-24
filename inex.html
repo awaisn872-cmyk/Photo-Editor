@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Image Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>⚡ Pro Image Editor</h1>
+
+    <input type="file" accept="image/*" id="upload" />
+
+    <div class="preview">
+      <div class="canvas-wrap">
+        <canvas id="canvas"></canvas>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-card">
+        <label>Brightness</label>
+        <input type="range" id="brightness" min="0" max="200" value="100" />
+      </div>
+      <div class="control-card">
+        <label>Contrast</label>
+        <input type="range" id="contrast" min="0" max="200" value="100" />
+      </div>
+      <div class="control-card">
+        <label>Saturation</label>
+        <input type="range" id="saturation" min="0" max="200" value="100" />
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <button id="addTextBtn">Add Text</button>
+      <button id="frameBtn">Toggle Frame</button>
+      <button id="filterBtn">Apply Filter</button>
+    </div>
+
+    <div class="download-row">
+      <button id="download">Download Image</button>
+    </div>
+  </div>
+
+  <script>
+    const upload = document.getElementById("upload");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let img = new Image();
+    let frameEnabled = false;
+    let filterEnabled = false;
+
+    upload.addEventListener("change", () => {
+      const file = upload.files[0];
+      img.src = URL.createObjectURL(file);
+
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        drawImage();
+      };
+    });
+
+    function drawImage() {
+      const brightness = document.getElementById("brightness").value;
+      const contrast = document.getElementById("contrast").value;
+      const saturation = document.getElementById("saturation").value;
+
+      let filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+      if (filterEnabled) filter += " sepia(40%)";
+
+      ctx.filter = filter;
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      if (frameEnabled) drawFrame();
+    }
+
+    function drawFrame() {
+      ctx.lineWidth = 60;
+      ctx.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx.strokeRect(0, 0, canvas.width, canvas.height);
+    }
+
+    document.querySelectorAll("input[type='range']").forEach(slider => slider.addEventListener("input", drawImage));
+
+    document.getElementById("download").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "edited-image.png";
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+
+    document.getElementById("addTextBtn").addEventListener("click", () => {
+      const text = prompt("Enter text:");
+      if (text) {
+        ctx.font = "60px Poppins";
+        ctx.fillStyle = "#ffcc00";
+        ctx.fillText(text, 50, 100);
+      }
+    });
+
+    document.getElementById("frameBtn").addEventListener("click", () => {
+      frameEnabled = !frameEnabled;
+      drawImage();
+    });
+
+    document.getElementById("filterBtn").addEventListener("click", () => {
+      filterEnabled = !filterEnabled;
+      drawImage();
+    });
+  </script>
+</body>
+</html>

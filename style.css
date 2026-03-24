@@ -1,0 +1,277 @@
+/* style.css - for Image Editor Site */
+/* Dark, modern look with roomy controls and responsive canvas */
+
+:root {
+  --bg: #0f1720;
+  --card: #0b1220;
+  --accent: #3b82f6;
+  --muted: #9aa4b2;
+  --text: #e6eef8;
+  --glass: rgba(255, 255, 255, 0.03);
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+}
+
+/* Page layout */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #071023 0%, var(--bg) 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+/* Main container */
+.container {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Header */
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.2px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Upload input styling wrapper */
+#upload {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+/* Canvas & preview area */
+.preview {
+  margin-top: 20px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.canvas-wrap {
+  flex: 1 1 600px;
+  min-width: 300px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Make canvas responsive within its wrapper */
+canvas {
+  max-width: 100%;
+  height: auto !important;
+  display: block;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.5);
+  transform-origin: center;
+}
+
+/* Side panel for controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* Grouped control card */
+.control-card {
+  background: var(--glass);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Range sliders */
+label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 180px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  outline: none;
+  margin-top: 6px;
+}
+
+/* Range thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(180deg, var(--accent), #1e60d6);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 96, 214, 0.18);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+}
+
+button:active {
+  transform: translateY(1px) scale(.998)
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  box-shadow: none;
+}
+
+/* Small controls row */
+.controls .small {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Feature buttons row (Add Text / Frame / Filter) */
+.feature-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Text input preview (for drag & move implementation later) */
+.text-overlay {
+  position: absolute;
+  pointer-events: none;
+  color: yellow;
+  font-size: 48px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Frame styles (class names for possible canvas frame overlays) */
+.frame-golden {
+  border: 12px solid #d4af37;
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.08);
+}
+
+.frame-shadow {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.15);
+  border-radius: 18px;
+}
+
+.frame-rounded {
+  border-radius: 24px;
+  padding: 6px;
+  border: 8px solid rgba(255, 255, 255, 0.03);
+}
+
+.frame-neon {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.35), 0 8px 40px rgba(2, 6, 23, 0.6);
+  border-radius: 14px;
+  border: 4px solid rgba(59, 130, 246, 0.06);
+}
+
+/* Filters panel (if you add a dropdown) */
+.filter-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* Download button alignment */
+.download-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive */
+@media (max-width:880px) {
+  .preview {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  input[type="range"] {
+    width: 220px;
+  }
+}
+
+/* Tiny helper */
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Accessibility focus */
+button:focus,
+input:focus,
+.filter-item:focus {
+  outline: 3px solid rgba(59, 130, 246, 0.18);
+  outline-offset: 2px;
+}
